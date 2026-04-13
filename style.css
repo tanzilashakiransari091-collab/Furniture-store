@@ -1,0 +1,295 @@
+/* ================= ROOT ================= */
+:root{
+  --main:#4b2e2e;
+  --accent:#d4a373;
+  --bg:#f9f9f9;
+}
+
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:var(--bg);
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--main);
+  padding:12px 5%;
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  gap:20px;
+  box-sizing:border-box;
+}
+
+/* LOGO */
+.logo{
+  color:var(--accent);
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+/* LINKS */
+.links{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.links a{
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.links a:hover{
+  color:var(--accent);
+}
+
+/* RIGHT SIDE */
+.right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* SEARCH BAR (FIXED UI) */
+#searchBox{
+  width:220px;
+  max-width:100%;
+  padding:9px 14px;
+  border-radius:25px;
+  border:none;
+  outline:none;
+  font-size:13px;
+  transition:0.3s;
+}
+
+#searchBox:focus{
+  width:260px;
+}
+
+/* CART */
+.cart-box{
+  position:relative;
+  font-size:20px;
+  color:var(--accent);
+  cursor:pointer;
+}
+
+#cartCount{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:white;
+  color:var(--main);
+  border-radius:50%;
+  font-size:11px;
+  padding:2px 6px;
+}
+
+/* ================= LAYOUT ================= */
+.container{
+  display:flex;
+  margin-top:80px;
+  min-height:80vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;
+  background:white;
+  padding:20px;
+  height:100vh;
+  position:sticky;
+  top:80px;
+  overflow:auto;
+  border-right:1px solid #eee;
+}
+
+.sidebar h5{
+  padding:10px;
+  cursor:pointer;
+  border-bottom:1px solid #f1f1f1;
+}
+
+.sidebar h5:hover{
+  background:#fafafa;
+  color:var(--main);
+}
+
+/* ================= GRID ================= */
+.grid{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  padding:20px;
+  box-sizing:border-box;
+}
+
+/* CARD */
+.card{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 5px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  display:block;
+}
+
+.card-info{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* BUTTON */
+.primary-btn{
+  width:100%;
+  padding:10px;
+  background:var(--main);
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:auto;
+}
+
+/* ================= MODAL ================= */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  z-index:2000;
+}
+
+.modal-content{
+  background:white;
+  width:60%;
+  margin:8% auto;
+  padding:20px;
+  border-radius:10px;
+  position:relative;
+}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* ================= PAGES ================= */
+.page-view{
+  padding:120px 10%;
+}
+
+.page-card,
+.form-card{
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  max-width:800px;
+  margin:auto;
+  box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-card{
+  max-width:350px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:1px solid #ddd;
+  border-radius:5px;
+  box-sizing:border-box;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  background:var(--main);
+  color:white;
+  padding:50px 10% 20px;
+  margin-top:40px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+}
+
+.footer-col h3,
+.footer-col h4{
+  color:var(--accent);
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  padding-top:15px;
+  border-top:1px solid #6a4444;
+  opacity:0.7;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+  nav{
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  .right{
+    width:100%;
+    justify-content:space-between;
+  }
+
+  #searchBox{
+    width:100%;
+  }
+
+  #searchBox:focus{
+    width:100%;
+  }
+
+  .container{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    position:relative;
+  }
+}

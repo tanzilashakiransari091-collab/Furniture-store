@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timber & Trend</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showSection('home')">Timber & Trend</div>
+
+  <div class="links">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('login')">Login</a>
+    <a onclick="showSection('signup')">Signup</a>
+  </div>
+
+  <div class="right">
+    <input id="searchBox" placeholder="Search..." onkeyup="searchProduct()">
+
+    <div class="cart-box">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span id="cartCount">0</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="content-area">
+
+  <!-- HOME -->
+  <div id="home-section" class="container">
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <h2 id="catTitle">Collection</h2>
+      <div id="allCards" class="grid"></div>
+    </main>
+
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about-section" class="page-view" style="display:none;">
+    <div class="page-card">
+      <h1>About Us</h1>
+      <p>Luxury furniture brand with modern designs.</p>
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1000">
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="login-section" class="page-view" style="display:none;">
+    <div class="form-card">
+      <h2>Login</h2>
+      <input placeholder="Email">
+      <input placeholder="Password">
+      <button class="primary-btn" onclick="showToast('Login Success')">Login</button>
+    </div>
+  </div>
+
+  <!-- SIGNUP -->
+  <div id="signup-section" class="page-view" style="display:none;">
+    <div class="form-card">
+      <h2>Signup</h2>
+      <input placeholder="Name">
+      <input placeholder="Email">
+      <input placeholder="Password">
+      <button class="primary-btn" onclick="showToast('Account Created')">Signup</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div id="modalData"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+
+    <div class="footer-col">
+      <h3>Timber & Trend</h3>
+      <p>Luxury furniture for modern homes.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Links</h4>
+      <p onclick="showSection('home')">Home</p>
+      <p onclick="showSection('about')">About</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: info@timbertrend.com</p>
+      <p>Phone: +92 300 1234567</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Timber & Trend
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
